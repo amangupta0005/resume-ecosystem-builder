@@ -228,16 +228,47 @@ export function ResumePreviewPanel({
         <div className={`rounded-lg border ${theme.previewBorder} bg-slate-50/60 p-4 font-sans text-xs space-y-4 max-h-[500px] overflow-y-auto transition-colors`}>
           {includedProjects.map((project) => (
             <div key={project.id} className="space-y-1.5 border-b border-slate-200/60 pb-3 last:border-0 last:pb-0">
-              <div className="flex flex-wrap items-baseline justify-between gap-1">
+              <p className="text-xs leading-snug">
                 <span className={`font-bold text-sm ${theme.titleText}`}>
                   {project.title}
                 </span>
-                <span className="text-[11px] text-slate-500 font-mono">
-                  {project.techStack.join(" • ")}
-                </span>
-              </div>
+                {project.techStack.length > 0 ? (
+                  <span className="text-[11px] text-slate-500">
+                    {"  |  "}
+                    {project.techStack.join(", ")}
+                  </span>
+                ) : null}
+                {project.githubUrl ? (
+                  <>
+                    {"  "}
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-[11px] font-medium text-blue-700 underline hover:text-blue-900 whitespace-nowrap"
+                    >
+                      [GitHub]
+                    </a>
+                  </>
+                ) : null}
+                {project.liveUrl ? (
+                  <>
+                    {"  "}
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-[11px] font-medium text-emerald-700 underline hover:text-emerald-900 whitespace-nowrap"
+                    >
+                      [Live Demo]
+                    </a>
+                  </>
+                ) : null}
+              </p>
               <ul className="space-y-1.5 pl-3 text-slate-700 leading-relaxed list-disc">
-                {project.bullets.map((b) => (
+                {project.bullets
+                  .filter((b) => b.effectiveText && b.effectiveText.trim().length > 0)
+                  .map((b) => (
                   <li
                     key={b.id}
                     className={

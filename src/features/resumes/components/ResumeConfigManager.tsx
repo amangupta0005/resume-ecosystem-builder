@@ -9,6 +9,7 @@ import type { ResumeConfigData, ResumeProjectData, ResumeVariantItem } from "@/f
 import {
   toggleProjectInclusionAction,
   reorderResumeProjectsAction,
+  swapResumeProjectsAction,
   duplicateResumeConfigAction,
 } from "@/features/resumes/server/actions";
 import { ResumeProjectCard } from "./ResumeProjectCard";
@@ -80,11 +81,14 @@ export function ResumeConfigManager({ configData, variants }: ResumeConfigManage
     });
 
     startTransition(async () => {
-      await toggleProjectInclusionAction(
+      const res = await toggleProjectInclusionAction(
         configData.resumeConfigId,
         projectId,
         nextIncluded,
       );
+      if (res.success) {
+        router.refresh();
+      }
     });
   }
 
@@ -116,10 +120,13 @@ export function ResumeConfigManager({ configData, variants }: ResumeConfigManage
     setProjects(nextProjects);
 
     startTransition(async () => {
-      await reorderResumeProjectsAction(
+      const res = await reorderResumeProjectsAction(
         configData.resumeConfigId,
         newIncludedIds,
       );
+      if (res.success) {
+        router.refresh();
+      }
     });
   }
 
@@ -147,10 +154,13 @@ export function ResumeConfigManager({ configData, variants }: ResumeConfigManage
     setProjects(nextProjects);
 
     startTransition(async () => {
-      await reorderResumeProjectsAction(
+      const res = await reorderResumeProjectsAction(
         configData.resumeConfigId,
         newIncludedIds,
       );
+      if (res.success) {
+        router.refresh();
+      }
     });
   }
 
@@ -182,9 +192,17 @@ export function ResumeConfigManager({ configData, variants }: ResumeConfigManage
     });
 
     startTransition(async () => {
-      await toggleProjectInclusionAction(configData.resumeConfigId, includedProjectId, false);
-      await toggleProjectInclusionAction(configData.resumeConfigId, excludedProjectId, true);
-      await reorderResumeProjectsAction(configData.resumeConfigId, currentIncludedIds);
+      const result = await swapResumeProjectsAction(
+        configData.resumeConfigId,
+        includedProjectId,
+        excludedProjectId,
+      );
+      if (result.success) {
+        router.refresh();
+      } else {
+        console.error("Failed to swap projects on server:", result.message);
+        router.refresh();
+      }
     });
   }
 

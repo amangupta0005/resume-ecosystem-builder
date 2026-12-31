@@ -281,7 +281,7 @@ export async function generateAtsResumeDocx(
     children.push(createSectionHeading("Key Projects"));
 
     for (const project of projects) {
-      // Project Header: Title | Tech stack | [GitHub] | [Live Demo]
+      // Project Header: Title | Tech stack  [GitHub]  [Live Demo]
       const headerChildren: (TextRun | ExternalHyperlink)[] = [
         new TextRun({
           text: project.title,
@@ -318,6 +318,7 @@ export async function generateAtsResumeDocx(
                 font: FONT_FAMILY,
                 size: 20,
                 color: "0000EE",
+                underline: {},
               }),
             ],
             link: project.githubUrl,
@@ -340,6 +341,7 @@ export async function generateAtsResumeDocx(
                 font: FONT_FAMILY,
                 size: 20,
                 color: "006600",
+                underline: {},
               }),
             ],
             link: project.liveUrl,
@@ -356,6 +358,7 @@ export async function generateAtsResumeDocx(
 
       // Project Bullets
       for (const bullet of project.bullets) {
+        if (!bullet.text || bullet.text.trim().length === 0) continue;
         children.push(
           new Paragraph({
             bullet: { level: 0 },

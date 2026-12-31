@@ -145,45 +145,54 @@ export const FullResumeDocument = forwardRef<HTMLDivElement, FullResumeDocumentP
           projects.map((project) => (
             <article key={project.id} className="space-y-1 break-inside-avoid">
               {/* Project Header */}
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <h3 className={`text-xs font-bold ${theme.titleText}`}>
+              <div className="flex items-start justify-between gap-3">
+                <p className="text-xs leading-snug text-slate-800">
+                  <strong className={`font-bold ${theme.titleText}`}>
                     {project.title}
-                  </h3>
+                  </strong>
                   {project.techStack.length > 0 ? (
-                    <span className="text-xs text-slate-600 font-normal">
-                      | {project.techStack.join(", ")}
+                    <span className="text-slate-600 font-normal">
+                      {"  |  "}
+                      {project.techStack.join(", ")}
                     </span>
                   ) : null}
                   {project.githubUrl ? (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-[11px] font-medium text-blue-700 hover:underline print:text-slate-700"
-                    >
-                      [GitHub]
-                    </a>
+                    <>
+                      {"  "}
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-[11px] font-medium text-blue-700 underline hover:text-blue-900 print:text-blue-700 whitespace-nowrap"
+                      >
+                        [GitHub]
+                      </a>
+                    </>
                   ) : null}
                   {project.liveUrl ? (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-[11px] font-medium text-emerald-700 hover:underline print:text-slate-700"
-                    >
-                      [Live Demo]
-                    </a>
+                    <>
+                      {"  "}
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-[11px] font-medium text-emerald-700 underline hover:text-emerald-900 print:text-emerald-700 whitespace-nowrap"
+                      >
+                        [Live Demo]
+                      </a>
+                    </>
                   ) : null}
-                </div>
-                <span className="text-[10px] font-semibold text-slate-500 uppercase">
+                </p>
+                <span className="print:hidden text-[10px] font-semibold text-slate-400 uppercase shrink-0 whitespace-nowrap mt-0.5">
                   {project.status === "completed" ? "Completed" : "In Progress"}
                 </span>
               </div>
 
               {/* Bullet Points */}
               <ul className="space-y-1 pl-4 text-xs text-slate-800 leading-relaxed list-disc">
-                {project.bullets.map((bullet) => (
+                {project.bullets
+                  .filter((bullet) => bullet.text && bullet.text.trim().length > 0)
+                  .map((bullet) => (
                   <li
                     key={bullet.id}
                     className={`transition ${

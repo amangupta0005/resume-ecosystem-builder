@@ -233,17 +233,19 @@ export async function getResumeConfigData(
       .filter(isDomainName);
     const isDomainMatch = projectDomains.includes(domainName);
 
-    const formattedBullets: ResumeBulletData[] = rp.project.bullets.map((b) => {
-      const overrideText = overrideMap.get(b.id);
-      return {
-        id: b.id,
-        order: b.order,
-        originalText: b.text,
-        overrideText: overrideText,
-        effectiveText: overrideText ?? b.text,
-        isOverridden: overrideText !== undefined,
-      };
-    });
+    const formattedBullets: ResumeBulletData[] = rp.project.bullets
+      .map((b) => {
+        const overrideText = overrideMap.get(b.id);
+        return {
+          id: b.id,
+          order: b.order,
+          originalText: b.text,
+          overrideText: overrideText,
+          effectiveText: overrideText ?? b.text,
+          isOverridden: overrideText !== undefined,
+        };
+      })
+      .filter((b) => b.effectiveText && b.effectiveText.trim().length > 0);
 
     return {
       id: rp.project.id,

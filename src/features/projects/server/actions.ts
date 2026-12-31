@@ -9,6 +9,7 @@ import { projectSchema, type ProjectInput } from "@/lib/validations/resume";
 
 import { toPrismaProjectStatus } from "./mappers";
 import { invalidateAllResumeCaches } from "@/lib/redis";
+import { syncProjectsFile } from "@/lib/syncProjectsFile";
 
 export type ProjectFormState = {
   status: "idle" | "error";
@@ -114,6 +115,7 @@ export async function createProjectAction(
   });
 
   await invalidateAllResumeCaches();
+  await syncProjectsFile();
   revalidatePath("/");
   redirect("/");
 }
@@ -165,6 +167,7 @@ export async function updateProjectAction(
   });
 
   await invalidateAllResumeCaches();
+  await syncProjectsFile();
   revalidatePath("/");
   revalidatePath(`/projects/${parsedId.data}/edit`);
   redirect("/");
@@ -183,5 +186,6 @@ export async function deleteProjectAction(formData: FormData): Promise<void> {
   });
 
   await invalidateAllResumeCaches();
+  await syncProjectsFile();
   revalidatePath("/");
 }

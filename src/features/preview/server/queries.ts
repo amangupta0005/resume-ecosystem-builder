@@ -121,20 +121,22 @@ export async function getResumeDocumentData(
   const formattedProjects: ResumeDocumentProject[] = rawProjects.map((rp) => {
     rp.project.techStack.forEach((t) => skillsSet.add(t));
 
-    const bullets = rp.project.bullets.map((b) => {
-      const override = overrideMap.get(b.id);
-      const effectiveText = override ?? b.text;
-      const firstWord =
-        effectiveText.trim().split(/\s+/)[0]?.toLowerCase().replace(/[^a-z]/g, "") ?? "";
+    const bullets = rp.project.bullets
+      .map((b) => {
+        const override = overrideMap.get(b.id);
+        const effectiveText = override ?? b.text;
+        const firstWord =
+          effectiveText.trim().split(/\s+/)[0]?.toLowerCase().replace(/[^a-z]/g, "") ?? "";
 
-      return {
-        id: b.id,
-        order: b.order,
-        text: effectiveText,
-        isOverridden: override !== undefined,
-        startsWithActionVerb: STRONG_ACTION_VERBS.has(firstWord),
-      };
-    });
+        return {
+          id: b.id,
+          order: b.order,
+          text: effectiveText,
+          isOverridden: override !== undefined,
+          startsWithActionVerb: STRONG_ACTION_VERBS.has(firstWord),
+        };
+      })
+      .filter((b) => b.text && b.text.trim().length > 0);
 
     return {
       id: rp.project.id,

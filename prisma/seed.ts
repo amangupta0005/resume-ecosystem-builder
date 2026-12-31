@@ -11,7 +11,7 @@ const realProfile = {
   phone: "+91 7006450243",
   location: "Bengaluru, India",
   websiteUrl: "",
-  githubUrl: "https://github.com/aman-coder-005",
+  githubUrl: "https://github.com/amangupta0005",
   linkedinUrl: "https://linkedin.com/in/aman-gupta-7b352a2a4",
   summary:
     "Proactive Full-Stack Software Engineer with a strong foundation in Computer Science fundamentals, modern distributed architectures, and AI/ML systems. Proven track record building high-performance web applications using Next.js 14, React 18, TypeScript, Node.js, Express, PostgreSQL (Prisma), and Redis, with hands-on experience in LLM APIs (Gemini 3.5 Flash), semantic matching, and cloud tooling.",
@@ -141,8 +141,8 @@ const realProjects: ProjectInput[] = [
       "Zod",
     ],
     status: "completed",
-    githubUrl: "https://github.com/aman-coder-005/resume-ecosystem-builder",
-    liveUrl: "http://aman-resumes.duckdns.org",
+    githubUrl: "https://github.com/amangupta0005/resume-ecosystem-builder",
+    liveUrl: "https://resume-ecosystem-builder.vercel.app",
     domainNames: ["Full-Stack", "AI/ML", "Company Full-Stack"],
     bullets: [
       {
@@ -180,8 +180,8 @@ const realProjects: ProjectInput[] = [
       "JWT",
     ],
     status: "completed",
-    githubUrl: "https://github.com/aman-coder-005/QuickGpt",
-    liveUrl: "https://quickgpt-api.duckdns.org",
+    githubUrl: "https://github.com/amangupta0005/QuickGpt",
+    liveUrl: "https://quick-gpt-smoky.vercel.app",
     domainNames: ["Full-Stack", "AI/ML", "Computer Vision"],
     bullets: [
       {
@@ -213,7 +213,7 @@ const realProjects: ProjectInput[] = [
       "Recharts",
     ],
     status: "completed",
-    githubUrl: "https://github.com/aman-coder-005/crypto-project",
+    githubUrl: "https://github.com/amangupta0005/crypto-project",
     liveUrl: "https://frontend-phi-ten-11.vercel.app",
     domainNames: ["Full-Stack"],
     bullets: [
@@ -237,7 +237,7 @@ const realProjects: ProjectInput[] = [
       "Full-stack student collaboration portal allowing users to post projects, assign roles, and track team milestones in real time.",
     techStack: ["MongoDB", "Express", "React", "Node.js", "JWT", "TailwindCSS"],
     status: "completed",
-    githubUrl: "https://github.com/aman-coder-005/Collab_Track",
+    githubUrl: "https://github.com/amangupta0005/Collab_Track",
     liveUrl: "",
     domainNames: ["Full-Stack"],
     bullets: [

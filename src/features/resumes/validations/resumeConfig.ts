@@ -11,6 +11,12 @@ export const reorderResumeProjectsSchema = z.object({
   projectIds: z.array(z.string().cuid()).min(1).max(50),
 });
 
+export const swapResumeProjectsSchema = z.object({
+  resumeConfigId: z.string().cuid(),
+  includedProjectId: z.string().cuid(),
+  excludedProjectId: z.string().cuid(),
+});
+
 export const saveBulletOverrideSchema = z.object({
   resumeConfigId: z.string().cuid(),
   bulletId: z.string().cuid(),
@@ -33,6 +39,7 @@ export type ToggleProjectInclusionInput = z.infer<
 export type ReorderResumeProjectsInput = z.infer<
   typeof reorderResumeProjectsSchema
 >;
+export type SwapResumeProjectsInput = z.infer<typeof swapResumeProjectsSchema>;
 export type SaveBulletOverrideInput = z.infer<typeof saveBulletOverrideSchema>;
 export type RevertBulletOverrideInput = z.infer<
   typeof revertBulletOverrideSchema

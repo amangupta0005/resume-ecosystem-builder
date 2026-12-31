@@ -23,7 +23,7 @@ async function main() {
         description: "Multi-variant resume generator",
         techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "Docker", "Git"],
         status: "completed",
-        githubUrl: "https://github.com/aman-coder-005/resume-ecosystem-builder",
+        githubUrl: "https://github.com/amangupta0005/resume-ecosystem-builder",
         domains: {
           create: {
             domainId: domain.id

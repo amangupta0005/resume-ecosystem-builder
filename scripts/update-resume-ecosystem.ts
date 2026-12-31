@@ -43,8 +43,8 @@ async function main() {
         "Systemd",
         "Zod",
       ],
-      liveUrl: "http://aman-resumes.duckdns.org",
-      githubUrl: "https://github.com/aman-coder-005/resume-ecosystem-builder",
+      liveUrl: "https://resume-ecosystem-builder.vercel.app",
+      githubUrl: "https://github.com/amangupta0005/resume-ecosystem-builder",
     },
   });
 

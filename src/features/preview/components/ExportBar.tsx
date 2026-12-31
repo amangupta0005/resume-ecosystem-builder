@@ -71,7 +71,11 @@ export function ExportBar({
       lines.push(`## KEY PROJECTS`);
       for (const project of projects) {
         lines.push(`### ${project.title} | ${project.techStack.join(", ")}`);
-        lines.push(`*Status: ${project.status === "completed" ? "Completed" : "In Progress"}*`);
+        const projectLinks: string[] = [];
+        if (project.liveUrl) projectLinks.push(`[Live Demo](${project.liveUrl})`);
+        if (project.githubUrl) projectLinks.push(`[GitHub](${project.githubUrl})`);
+        const statusLine = `*Status: ${project.status === "completed" ? "Completed" : "In Progress"}*`;
+        lines.push(projectLinks.length > 0 ? `${statusLine} | ${projectLinks.join(" | ")}` : statusLine);
         for (const bullet of project.bullets) {
           lines.push(`- ${bullet.text}`);
         }
@@ -152,6 +156,8 @@ export function ExportBar({
       for (const project of projects) {
         lines.push(`${project.title.toUpperCase()} [${project.techStack.join(", ")}]`);
         lines.push(`Status: ${project.status === "completed" ? "Completed" : "In Progress"}`);
+        if (project.liveUrl) lines.push(`Live Demo: ${project.liveUrl}`);
+        if (project.githubUrl) lines.push(`GitHub: ${project.githubUrl}`);
         for (const bullet of project.bullets) {
           lines.push(`  * ${bullet.text}`);
         }

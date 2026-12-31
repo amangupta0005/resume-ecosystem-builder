@@ -9,7 +9,7 @@ async function main() {
   if (acadSecure) {
     await prisma.project.update({
       where: { id: acadSecure.id },
-      data: { githubUrl: "https://github.com/aman-coder-005/acadSecure" }
+      data: { githubUrl: "https://github.com/amangupta0005/acadSecure" }
     });
     console.log("Updated AcadSecure GitHub URL");
   }
@@ -18,7 +18,7 @@ async function main() {
   if (aeroDefect) {
     await prisma.project.update({
       where: { id: aeroDefect.id },
-      data: { githubUrl: "https://github.com/aman-coder-005/flight-disaster-aeronautics" }
+      data: { githubUrl: "https://github.com/amangupta0005/flight-disaster-aeronautics" }
     });
     console.log("Updated Aero Defect AI GitHub URL");
   }

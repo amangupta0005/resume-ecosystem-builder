@@ -27,7 +27,7 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
-  output: "standalone",
+  ...(process.env.VERCEL ? {} : { output: "standalone" }),
   eslint: {
     ignoreDuringBuilds: true,
   },

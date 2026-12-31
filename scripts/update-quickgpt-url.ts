@@ -15,7 +15,7 @@ async function main() {
   const updated = await prisma.project.update({
     where: { id: quickgpt.id },
     data: {
-      liveUrl: "https://quickgpt-api.duckdns.org",
+      liveUrl: "https://quick-gpt-smoky.vercel.app",
     },
   });
 
